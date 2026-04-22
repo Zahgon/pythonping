@@ -41,11 +41,7 @@ class Socket:
     # https://github.com/alessandromaggio/pythonping/issues/40
     @staticmethod
     def getprotobyname(name):
-        try:
-            return Socket.PROTO_LOOKUP[name.lower()]
-        except KeyError:
-            raise KeyError("'" + str(name) + "' is not in the list of supported proto types: "
-                           + str(list(Socket.PROTO_LOOKUP.keys())))
+        pass
 
     def send(self, packet):
         """Sends a raw packet on the stream

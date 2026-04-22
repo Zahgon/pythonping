@@ -63,7 +63,7 @@ def represent_seconds_in_ms(seconds):
     :type seconds: Union[int, float]
     :return: The same time expressed in milliseconds, with 2 digits of decimal precision
     :rtype: float"""
-    return round(seconds * 1000, 2)
+    pass
 
 
 class Response:
@@ -86,56 +86,18 @@ class Response:
 
     @property
     def success(self):
-        return self.error_message is None
+        pass
 
     @property
     def error_message(self):
-        if self.message is None:
-            return 'No response'
-        if self.message.packet.message_type == 0 and self.message.packet.message_code == 0:
-            # Echo Reply, response OK - no error
-            return None
-        if self.message.packet.message_type == 3:
-            # Destination unreachable, returning more details based on message code
-            unreachable_messages = [
-                'Network Unreachable',
-                'Host Unreachable',
-                'Protocol Unreachable',
-                'Port Unreachable',
-                'Fragmentation Required',
-                'Source Route Failed',
-                'Network Unknown',
-                'Host Unknown',
-                'Source Host Isolated',
-                'Communication with Destination Network is Administratively Prohibited',
-                'Communication with Destination Host is Administratively Prohibited',
-                'Network Unreachable for ToS',
-                'Host Unreachable for ToS',
-                'Communication Administratively Prohibited',
-                'Host Precedence Violation',
-                'Precedence Cutoff in Effect'
-            ]
-            try:
-                return unreachable_messages[self.message.packet.message_code]
-            except IndexError:
-                # Should never generate IndexError, this serves as additional protection
-                return 'Unreachable'
-        # Error was not identified
-        return 'Network Error'
+        pass
 
     @property
     def time_elapsed_ms(self):
-        return represent_seconds_in_ms(self.time_elapsed)
+        pass
 
     def legacy_repr(self):
-        if self.message is None:
-            return 'Request timed out'
-        if self.success:
-            return 'Reply from {0}, {1} bytes in {2}ms'.format(self.message.source,
-                                                               len(self.message.packet.raw),
-                                                               self.time_elapsed_ms)
-        # Not successful, but with some code (e.g. destination unreachable)
-        return '{0} from {1} in {2}ms'.format(self.error_message, self.message.source, self.time_elapsed_ms)
+        pass
 
     def __repr__(self):
         if self.repr_format == 'legacy':
@@ -182,31 +144,23 @@ class ResponseList:
         :return: Whether this set of responses is successful
         :rtype: bool
         """
-        result = False
-        success_list = [resp.success for resp in self._responses]
-        if option == SuccessOn.One:
-            result = True in success_list
-        elif option == SuccessOn.Most:
-            result = success_list.count(True) / len(success_list) > 0.5
-        elif option == SuccessOn.All:
-            result = False not in success_list
-        return result
+        pass
 
     @property
     def packet_loss(self):
-        return self.packets_lost
+        pass
 
     @property
     def rtt_min_ms(self):
-        return represent_seconds_in_ms(self.rtt_min)
+        pass
 
     @property
     def rtt_max_ms(self):
-        return represent_seconds_in_ms(self.rtt_max)
+        pass
 
     @property
     def rtt_avg_ms(self):
-        return represent_seconds_in_ms(self.rtt_avg)
+        pass
 
     def clear(self):
         self._responses = []
@@ -236,19 +190,19 @@ class ResponseList:
 
     @property
     def stats_packets_lost(self):
-        return self.stats_packets_sent - self.stats_packets_returned
+        pass
 
     @property
     def stats_success_ratio(self):
-        return self.stats_packets_returned / self.stats_packets_sent
+        pass
 
     @property
     def stats_lost_ratio(self):
-        return 1 - self.stats_success_ratio
+        pass
 
     @property
     def packets_lost(self):
-        return self.stats_lost_ratio
+        pass
 
     def __len__(self):
         return len(self._responses)

@@ -10,15 +10,7 @@ def checksum(data):
     :rtype: int
 
     Divides the data in 16-bits chunks, then make their 1's complement sum"""
-    subtotal = 0
-    for i in range(0, len(data)-1, 2):
-        subtotal += ((data[i] << 8) + data[i+1])                # Sum 16 bits chunks together
-    if len(data) % 2:                                           # If length is odd
-        subtotal += (data[len(data)-1] << 8)                    # Sum the last byte plus one empty byte of padding
-    while subtotal >> 16:                                       # Add carry on the right until fits in 16 bits
-        subtotal = (subtotal & 0xFFFF) + (subtotal >> 16)
-    check = ~subtotal                                           # Performs the one complement
-    return ((check << 8) & 0xFF00) | ((check >> 8) & 0x00FF)    # Swap bytes
+    pass
 
 
 class ICMPType:
@@ -155,10 +147,7 @@ class ICMP:
     @property
     def packet(self):
         """The raw packet with header, ready to be sent from a socket"""
-        p = self._header(check=self.expected_checksum) + self.payload
-        if self.raw is None:
-            self.raw = p
-        return p
+        pass
 
     def _header(self, check=0):
         """The raw ICMP header
@@ -167,13 +156,7 @@ class ICMP:
         :type check: int
         :return: The packed header
         :rtype: bytes"""
-        # TODO implement sequence number
-        return struct.pack("BBHHH",
-                           self.message_type,
-                           self.message_code,
-                           check,
-                           self.id,
-                           self.sequence_number)
+        pass
 
     def __repr__(self):
         return ' '.join('{:02x}'.format(b) for b in self.raw)
@@ -181,19 +164,17 @@ class ICMP:
     @property
     def is_valid(self):
         """True if the received checksum is valid, otherwise False"""
-        if self.received_checksum is None:
-            return True
-        return self.expected_checksum == self.received_checksum
+        pass
 
     @property
     def expected_checksum(self):
         """The checksum expected for this packet, calculated with checksum field set to 0"""
-        return checksum(self._header() + self.payload)
+        pass
 
     @property
     def header_length(self):
         """Length of the ICMP header"""
-        return len(self._header())
+        pass
 
     @staticmethod
     def generate_from_raw(raw):
@@ -203,9 +184,7 @@ class ICMP:
         :type raw: bytes
         :return: An ICMP instance representing the packet
         :rtype: ICMP"""
-        packet = ICMP()
-        packet.unpack(raw)
-        return packet
+        pass
 
     def unpack(self, raw):
         """Unpacks a raw packet and stores it in this object
